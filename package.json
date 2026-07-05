@@ -1,0 +1,53 @@
+{
+  "name": "globepulse",
+  "version": "0.1.0",
+  "description": "A live 'visitors worldwide' globe for any web stack. Zero-dependency Canvas 2D, framework-agnostic core plus React and Web Component wrappers.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Grid Theory (https://www.gridtheory.com)",
+  "homepage": "https://www.gridtheory.com",
+  "repository": { "type": "git", "url": "https://github.com/gridtheory/globepulse" },
+  "keywords": [
+    "globe", "visitors", "analytics", "canvas", "react", "web-component",
+    "dataviz", "world-map", "live", "realtime"
+  ],
+  "sideEffects": ["**/visitor-globe*"],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./web-component": {
+      "types": "./dist/visitor-globe.d.ts",
+      "import": "./dist/visitor-globe.js"
+    }
+  },
+  "files": ["dist", "README.md", "REBRAND.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": { "optional": true }
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "react": "^18.3.0",
+    "@types/react": "^18.3.0"
+  }
+}

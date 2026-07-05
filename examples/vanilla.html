@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>globepulse — vanilla example</title>
+    <style>
+      body {
+        margin: 0;
+        background: #05060a;
+        color: #e8ecf5;
+        font-family: system-ui, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+      }
+      .wrap { width: min(720px, 92vw); text-align: center; }
+      h1 { font-weight: 600; letter-spacing: -0.02em; }
+      .eyebrow { text-transform: uppercase; letter-spacing: 0.2em; font-size: 12px; color: #54ce8d; }
+      visitor-globe { height: 560px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="eyebrow">Visitors worldwide</p>
+      <h1>Live globe, no build step</h1>
+
+      <!-- The custom element. recent-color recolors the live dots in one attr. -->
+      <visitor-globe id="globe" height="560" recent-color="#54CE8D"></visitor-globe>
+    </div>
+
+    <!--
+      Local build:  ../dist/visitor-globe.global.js   (run `npm run build` first)
+      Or from a CDN after publishing, e.g.:
+      <script type="module" src="https://unpkg.com/globepulse/dist/visitor-globe.js"></script>
+    -->
+    <script type="module" src="../dist/visitor-globe.global.js"></script>
+
+    <script type="module">
+      // Feed it data. In production, fetch('/api/visitors') and assign the result.
+      const sample = [
+        { lat: 40.7, lng: -74.0, recent: true },   // New York
+        { lat: 51.5, lng: -0.1 },                   // London
+        { lat: 52.5, lng: 13.4, recent: true },     // Berlin
+        { lat: 19.1, lng: 72.9 },                   // Mumbai
+        { lat: -23.5, lng: -46.6, recent: true },   // Sao Paulo
+        { lat: 35.7, lng: 139.7 },                  // Tokyo
+        { lat: -33.9, lng: 151.2, recent: true },   // Sydney
+        { lat: 1.35, lng: 103.8 },                  // Singapore
+        { lat: 37.6, lng: -122.3, recent: true },   // San Francisco
+        { lat: 25.2, lng: 55.3 },                   // Dubai
+      ];
+      const el = document.getElementById('globe');
+      // The element may upgrade after this script runs; the setter queues data.
+      customElements.whenDefined('visitor-globe').then(() => { el.visitors = sample; });
+    </script>
+  </body>
+</html>
